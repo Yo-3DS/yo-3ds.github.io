@@ -223,8 +223,7 @@ a:focus-visible, button:focus-visible {
 .nav-links a:hover { background: var(--bg-soft); color: var(--ink); }
 .nav-links a[aria-current="page"] { background: var(--primary); color: #fff; }
 
-.theme-toggle,
-.music-toggle {
+.theme-toggle {
   font-family: 'YW Sous-textes', sans-serif;
   font-size: 0.82rem;
   padding: 7px 14px;
@@ -236,59 +235,7 @@ a:focus-visible, button:focus-visible {
   margin-left: 10px;
   transition: border-color 0.18s ease, color 0.18s ease;
 }
-.theme-toggle:hover,
-.music-toggle:hover { border-color: var(--primary); color: var(--primary); }
-
-.music-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.music-icon {
-  position: relative;
-  width: 10px;
-  height: 11px;
-  flex-shrink: 0;
-}
-
-/* État "en pause" : triangle de lecture */
-.music-icon::before,
-.music-icon::after {
-  content: "";
-  position: absolute;
-  background: currentColor;
-}
-.music-icon::before {
-  top: 0;
-  left: 0;
-  width: 0;
-  height: 0;
-  border-top: 5.5px solid transparent;
-  border-bottom: 5.5px solid transparent;
-  border-left: 9px solid currentColor;
-  background: transparent;
-}
-.music-icon::after {
-  display: none;
-}
-
-/* État "en lecture" : deux barres */
-.music-toggle[aria-pressed="true"] .music-icon::before {
-  border: none;
-  background: currentColor;
-  top: 0;
-  left: 0;
-  width: 3px;
-  height: 11px;
-}
-.music-toggle[aria-pressed="true"] .music-icon::after {
-  display: block;
-  top: 0;
-  left: 7px;
-  width: 3px;
-  height: 11px;
-}
+.theme-toggle:hover { border-color: var(--primary); color: var(--primary); }
 
 .lang-switch {
   position: relative;
@@ -540,6 +487,7 @@ section { padding: 56px 0; }
 .card-projecttimeline { --card-accent: var(--violet); }
 .card-wibble-wobble { --card-accent: var(--sun); }
 .card-spritoglobin { --card-accent: var(--accent); }
+.card-versus { --card-accent: #AF97E7; }
 
 .card .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
 
@@ -909,15 +857,13 @@ section { padding: 56px 0; }
   .nav-links a { display: block; padding: 10px 12px; }
 
   .lang-switch,
-  .theme-toggle,
-  .music-toggle {
+  .theme-toggle {
     margin-left: 0;
     margin-top: 8px;
     width: 100%;
   }
   .lang-switch summary,
-  .theme-toggle,
-  .music-toggle {
+  .theme-toggle {
     justify-content: flex-start;
     width: 100%;
   }
